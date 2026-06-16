@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Roadmap Generator</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    padding-top:50px;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.roadmap{
+    margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.roadmap h2{
+    color:#007bff;
+    margin-bottom:15px;
+}
+
+.roadmap ol{
+    padding-left:20px;
+}
+
+.roadmap li{
+    padding:8px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:30px;
+    color:gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Career Roadmap Generator</h1>
+
+    <div class="card">
+
+        <label>Select Your Career</label>
+
+        <select id="career">
+            <option value="">Choose Career</option>
+            <option value="fullstack">Full Stack Developer</option>
+            <option value="cloud">Cloud Engineer</option>
+            <option value="data">Data Analyst</option>
+            <option value="ai">AI Engineer</option>
+            <option value="cyber">Cyber Security Analyst</option>
+        </select>
+
+        <button onclick="generateRoadmap()">
+            Generate Roadmap
+        </button>
+
+    </div>
+
+    <div id="result" class="roadmap"></div>
+
+    <div class="footer">
+        <p>Career Roadmap Generator Project</p>
+    </div>
+
+</div>
+
+<script>
+
+function generateRoadmap(){
+
+    const career = document.getElementById("career").value;
+    const result = document.getElementById("result");
+
+    let roadmap = "";
+
+    switch(career){
+
+        case "fullstack":
+
+        roadmap = `
+        <h2>Full Stack Developer Roadmap</h2>
+
+        <ol>
+            <li>Month 1 - Learn HTML</li>
+            <li>Month 1 - Learn CSS</li>
+            <li>Month 2 - Learn JavaScript</li>
+            <li>Month 2 - Learn Bootstrap</li>
+            <li>Month 3 - Learn React.js</li>
+            <li>Month 4 - Learn Node.js</li>
+            <li>Month 4 - Learn Express.js</li>
+            <li>Month 5 - Learn MySQL</li>
+            <li>Month 6 - Build Full Stack Projects</li>
+            <li>Month 6 - Deploy Application</li>
+        </ol>
+
+        <h3>Recommended Certifications</h3>
+        <ul>
+            <li>Meta Front-End Developer</li>
+            <li>IBM Full Stack Developer</li>
+        </ul>
+
+        <h3>Suggested Projects</h3>
+        <ul>
+            <li>Student Management System</li>
+            <li>Hospital Management System</li>
+            <li>E-Commerce Website</li>
+        </ul>
+        `;
+        break;
+
+        case "cloud":
+
+        roadmap = `
+        <h2>Cloud Engineer Roadmap</h2>
+
+        <ol>
+            <li>Learn Linux</li>
+            <li>Learn Networking</li>
+            <li>AWS Cloud Practitioner</li>
+            <li>AWS EC2</li>
+            <li>AWS S3</li>
+            <li>Docker</li>
+            <li>Kubernetes</li>
+            <li>CI/CD Pipelines</li>
+            <li>Cloud Security</li>
+            <li>Cloud Projects</li>
+        </ol>
+
+        <h3>Recommended Certifications</h3>
+        <ul>
+            <li>AWS Cloud Practitioner</li>
+            <li>AWS Solutions Architect</li>
+        </ul>
+
+        <h3>Suggested Projects</h3>
+        <ul>
+            <li>Cloud Storage System</li>
+            <li>Cloud Monitoring Dashboard</li>
+        </ul>
+        `;
+        break;
+
+        case "data":
+
+        roadmap = `
+        <h2>Data Analyst Roadmap</h2>
+
+        <ol>
+            <li>Excel</li>
+            <li>SQL</li>
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Statistics</li>
+            <li>Power BI</li>
+            <li>Data Visualization</li>
+            <li>Data Cleaning</li>
+            <li>Analytics Projects</li>
+        </ol>
+
+        <h3>Recommended Certifications</h3>
+        <ul>
+            <li>Google Data Analytics</li>
+            <li>Microsoft Power BI</li>
+        </ul>
+
+        <h3>Suggested Projects</h3>
+        <ul>
+            <li>Sales Dashboard</li>
+            <li>Customer Analysis System</li>
+        </ul>
+        `;
+        break;
+
+        case "ai":
+
+        roadmap = `
+        <h2>AI Engineer Roadmap</h2>
+
+        <ol>
+            <li>Python Programming</li>
+            <li>NumPy</li>
+            <li>Pandas</li>
+            <li>Machine Learning</li>
+            <li>Deep Learning</li>
+            <li>TensorFlow</li>
+            <li>Computer Vision</li>
+            <li>Natural Language Processing</li>
+            <li>Generative AI</li>
+            <li>AI Projects</li>
+        </ol>
+
+        <h3>Recommended Certifications</h3>
+        <ul>
+            <li>Google AI Certification</li>
+            <li>IBM AI Engineering</li>
+        </ul>
+
+        <h3>Suggested Projects</h3>
+        <ul>
+            <li>Chatbot</li>
+            <li>Face Recognition System</li>
+            <li>Resume Analyzer</li>
+        </ul>
+        `;
+        break;
+
+        case "cyber":
+
+        roadmap = `
+        <h2>Cyber Security Analyst Roadmap</h2>
+
+        <ol>
+            <li>Computer Networks</li>
+            <li>Linux Administration</li>
+            <li>Cyber Security Basics</li>
+            <li>Ethical Hacking</li>
+            <li>Penetration Testing</li>
+            <li>Wireshark</li>
+            <li>Kali Linux</li>
+            <li>Digital Forensics</li>
+            <li>Cloud Security</li>
+            <li>Security Projects</li>
+        </ol>
+
+        <h3>Recommended Certifications</h3>
+        <ul>
+            <li>CompTIA Security+</li>
+            <li>Certified Ethical Hacker (CEH)</li>
+        </ul>
+
+        <h3>Suggested Projects</h3>
+        <ul>
+            <li>Network Security Scanner</li>
+            <li>Intrusion Detection System</li>
+        </ul>
+        `;
+        break;
+
+        default:
+        roadmap = `
+        <h2>Please Select a Career</h2>
+        `;
+    }
+
+    result.innerHTML = roadmap;
+}
+
+</script>
+
+</body>
+</html>
